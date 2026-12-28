@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTrack OSN + Campbell — Tracker & Roadmap Biologi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: {
+                            light: '#ffffff',
+                            dark: '#111718',
+                        },
+                        canvas: {
+                            light: '#f3f7f6',
+                            dark: '#090d0e',
+                        }
+                    },
+                    boxShadow: {
+                        'bento': '0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(16, 185, 129, 0.08)',
+                        'bento-hover': '0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -12px rgba(16, 185, 129, 0.16)',
+                        'glow': '0 8px 24px -6px rgba(16, 185, 129, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, header, main, aside, article, div, button, input, select, textarea {
+            transition-property: background-color, border-color, color, box-shadow;
+            transition-duration: 180ms;
+            transition-timing-function: ease;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        .slide-up { animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .pop-in { animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { 0% { transform: scale(0.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        /* Custom Mini Checkbox */
+        .mini-check {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 0.95rem;
+            height: 0.95rem;
+            border-radius: 0.28rem;
+            border: 1.5px solid #cbd5e1;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+        .dark .mini-check {
+            border-color: #334155;
+            background-color: #0f172a;
+        }
+        .mini-check::before {
+            content: "";
+            width: 0.5rem;
+            height: 0.5rem;
+            transform: scale(0);
+            transition: 140ms transform ease;
+            background-color: white;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        .mini-check:checked {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+        .mini-check:checked::before {
+            transform: scale(1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #263336; }
+    </style>
+</head>
+<body class="min-h-screen bg-canvas-light dark:bg-canvas-dark text-slate-900 dark:text-slate-100 flex flex-col antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+    <!-- Subtle Ambient Background -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-[440px] h-[440px] rounded-full bg-teal-500/10 dark:bg-teal-500/10 blur-3xl"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/85 dark:bg-[#0c1113]/85 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <div onclick="switchTab('overview')" class="flex items-center gap-2.5 cursor-pointer group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+                    <i data-lucide="dna" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none block">
+                        BioTrack <span class="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">OSN+</span>
+                    </span>
+                    <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 hidden sm:block leading-tight">Campbell 56 Bab &amp; IBO</span>
+                </div>
+            </div>
+
+            <!-- Desktop 4-Tab Nav -->
+            <nav class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span>Dashboard Overview</span>
+                </button>
+                <button onclick="switchTab('campbell')" data-tab="campbell" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Campbell Biology (56 Bab)</span>
+                </button>
+                <button onclick="switchTab('osn')" data-tab="osn" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+                    <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                    <span>Silabus OSN / IBO</span>
+                </button>
+                <button onclick="switchTab('timer')" data-tab="timer" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+                    <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                    <span>Timer Belajar</span>
+                </button>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="promptResetData()" title="Reset Semua Data" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:border-rose-200 dark:hover:border-rose-500/30 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 flex items-center justify-center transition-all">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleTheme()" id="theme-toggle-btn" title="Ganti Tema" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet 4-Tab Nav -->
+        <div class="lg:hidden px-4 pb-3">
+            <nav class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span>Overview</span>
+                </button>
+                <button onclick="switchTab('campbell')" data-tab="campbell" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Campbell</span>
+                </button>
+                <button onclick="switchTab('osn')" data-tab="osn" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all">
+                    <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                    <span>OSN/IBO</span>
+                </button>
+                <button onclick="switchTab('timer')" data-tab="timer" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all">
+                    <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                    <span>Timer</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- ========================================= -->
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <!-- ========================================= -->
+        <section id="tab-overview" class="space-y-6 slide-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <p id="greeting-date" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1"></p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Dashboard OSN + Campbell
+                    </h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Gabungan kesiapan silabus OSN/IBO dan progres membaca 56 bab Campbell Biology.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchTab('campbell')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-glow transition-all">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        Buka Campbell
+                    </button>
+                    <button onclick="switchTab('osn')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold shadow-sm transition-all">
+                        <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                        Silabus OSN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Stats Top Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Combined Circular Progress Ring -->
+                <div class="lg:col-span-5 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-6 shadow-bento flex items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            Kesiapan Gabungan
+                        </span>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                            Progres Keseluruhan
+                        </h2>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1">
+                            <p>Campbell: <strong id="sub-campbell-pct" class="text-slate-800 dark:text-slate-200">0%</strong></p>
+                            <p>OSN/IBO: <strong id="sub-osn-pct" class="text-slate-800 dark:text-slate-200">0%</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 120 120">
+                            <defs>
+                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#0d9488" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-100 dark:text-slate-800" />
+                            <circle id="progress-ring-circle" class="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="stat-overall-pct" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Stat Cards -->
+                <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-bento flex items-center gap-3.5 hover:shadow-bento-hover transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="book-marked" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">Total Bab Campbell Selesai</p>
+                            <div class="flex items-baseline gap-1 mt-0.5">
+                                <span id="stat-campbell-done" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+                                <span class="text-xs font-bold text-slate-400">/ 56</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-bento flex items-center gap-3.5 hover:shadow-bento-hover transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-teal-50 dark:bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">Topik OSN Dikuasai</p>
+                            <div class="flex items-baseline gap-1 mt-0.5">
+                                <span id="stat-osn-mastered" class="text-2xl font-extrabold text-teal-600 dark:text-teal-400">0</span>
+                                <span id="stat-osn-total" class="text-xs font-bold text-slate-400">/ 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-bento flex items-center gap-3.5 hover:shadow-bento-hover transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="loader" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">Sedang Dipelajari</p>
+                            <p id="stat-inprogress-total" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-bento flex items-center gap-3.5 hover:shadow-bento-hover transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-cyan-50 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">Total Jam Belajar</p>
+                            <p id="stat-study-hours" class="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 mt-0.5">0j</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Progress Bars -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Campbell 8 Units -->
+                <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-6 shadow-bento">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Campbell Biology (8 Unit)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Klik unit untuk membuka daftar babnya.</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">56 Bab</span>
+                    </div>
+                    <div id="overview-campbell-units" class="space-y-3"></div>
+                </div>
+
+                <!-- OSN 7 Branches -->
+                <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-6 shadow-bento">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Silabus OSN / IBO (7 Cabang)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Klik cabang untuk membuka subtopiknya.</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300">Bobot 100%</span>
+                    </div>
+                    <div id="overview-osn-branches" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 2: CAMPBELL BIOLOGY (56 BAB) -->
+        <!-- ========================================= -->
+        <section id="tab-campbell" class="hidden space-y-5 slide-up">
+            <!-- Toolbar Search & Status Filter -->
+            <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-4 shadow-bento flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="relative flex-grow max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="campbell-search" oninput="renderCampbell()" placeholder="Cari bab Campbell (misal: Ch. 10, Photosynthesis, Mitosis)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/60 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                    <button onclick="setCampbellFilter('all')" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Semua</button>
+                    <button onclick="setCampbellFilter('not_started')" data-cfilter="not_started" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Belum Mulai</button>
+                    <button onclick="setCampbellFilter('reading')" data-cfilter="reading" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sedang Dibaca</button>
+                    <button onclick="setCampbellFilter('done')" data-cfilter="done" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Selesai</button>
+                </div>
+            </div>
+
+            <!-- 8 Units Accordion -->
+            <div id="campbell-accordion" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 3: SILABUS OSN / IBO -->
+        <!-- ========================================= -->
+        <section id="tab-osn" class="hidden space-y-5 slide-up">
+            <!-- Toolbar Search & Status Filter -->
+            <div class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-4 shadow-bento flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="relative flex-grow max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="osn-search" oninput="renderOSN()" placeholder="Cari subtopik OSN (misal: Hardy-Weinberg, nefron)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/60 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                    <button onclick="setOSNFilter('all')" data-ofilter="all" class="ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Semua</button>
+                    <button onclick="setOSNFilter('not_started')" data-ofilter="not_started" class="ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Belum Mulai</button>
+                    <button onclick="setOSNFilter('in_progress')" data-ofilter="in_progress" class="ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sedang Dipelajari</button>
+                    <button onclick="setOSNFilter('mastered')" data-ofilter="mastered" class="ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Dikuasai</button>
+                </div>
+            </div>
+
+            <!-- 7 Branches Accordion -->
+            <div id="osn-accordion" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 4: TIMER BELAJAR -->
+        <!-- ========================================= -->
+        <section id="tab-timer" class="hidden max-w-4xl mx-auto space-y-6 slide-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Panel Timer -->
+                <div class="lg:col-span-7 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-8 shadow-bento text-center">
+                    <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 mb-6">
+                        <button onclick="setTimerMode('pomodoro')" id="mode-btn-pomodoro" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm">Pomodoro</button>
+                        <button onclick="setTimerMode('stopwatch')" id="mode-btn-stopwatch" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400">Stopwatch</button>
+                    </div>
+
+                    <div id="pomodoro-submodes" class="flex justify-center gap-2 mb-5">
+                        <button onclick="setPomodoroPhase('focus')" id="pomo-focus-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-all">Fokus (25m)</button>
+                        <button onclick="setPomodoroPhase('break')" id="pomo-break-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Istirahat (5m)</button>
+                    </div>
+
+                    <div class="my-6">
+                        <div id="timer-display" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">25:00</div>
+                        <p id="timer-status-text" class="text-xs font-semibold text-slate-400 mt-2">Siap untuk sesi fokus</p>
+                    </div>
+
+                    <div class="max-w-sm mx-auto mb-6">
+                        <label for="timer-tag-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tag Sesi (Opsional)</label>
+                        <select id="timer-tag-select" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="timer-start-btn" onclick="toggleTimer()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 text-white text-sm font-bold shadow-glow transition-all inline-flex items-center gap-2">
+                            <i id="timer-start-icon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            <span id="timer-start-label">Mulai</span>
+                        </button>
+                        <button onclick="resetTimer()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all inline-flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Reset
+                        </button>
+                        <button onclick="saveCurrentSession()" class="px-5 py-3 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-sm font-bold transition-all inline-flex items-center gap-1.5">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Simpan Sesi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Riwayat Sesi -->
+                <div class="lg:col-span-5 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 p-6 shadow-bento">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Riwayat Sesi</h3>
+                        <span id="session-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-500/15 text-teal-600 dark:text-teal-300">0 sesi</span>
+                    </div>
+                    <div id="session-log-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+        BioTrack OSN + Campbell — Semua progres tersimpan otomatis di browser kamu.
+    </footer>
+
+    <!-- MODAL: CATATAN PRIBADI (CAMPBELL / OSN) -->
+    <div id="note-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm fade-in">
+        <div class="bg-white dark:bg-[#13191b] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden pop-in">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="min-w-0 pr-3">
+                    <span id="note-modal-badge" class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Catatan Pribadi</span>
+                    <h3 id="note-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white truncate">Judul</h3>
+                </div>
+                <button onclick="closeNoteModal()" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSaveNote(event)" class="p-6 space-y-4">
+                <input type="hidden" id="note-type">
+                <input type="hidden" id="note-parent-id">
+                <input type="hidden" id="note-item-id">
+
+                <div>
+                    <label for="note-textarea" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Konsep Kunci / Ringkasan</label>
+                    <textarea id="note-textarea" rows="5" placeholder="Tulis poin penting, istilah kunci, atau bagian yang sering keluar di OSN..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-3.5 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label for="note-ref-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Halaman Buku / Referensi Soal <span class="font-normal text-slate-400">(opsional)</span></label>
+                    <input type="text" id="note-ref-input" placeholder="Contoh: Hal. 185–206 atau link latihan soal" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeNoteModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-glow">Simpan Catatan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: KONFIRMASI RESET -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm fade-in">
+        <div class="bg-white dark:bg-[#13191b] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm p-6 text-center pop-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Reset Semua Data?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Semua progres 56 bab Campbell, silabus OSN, catatan, dan riwayat jam belajar akan dihapus.</p>
+            <div class="mt-6 flex items-center gap-2.5">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold">Batal</button>
+                <button onclick="executeResetData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2.5 pop-in">
+        <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3 h-3"></i>
+        </span>
+        <span id="toast-message">Berhasil!</span>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            campbell: 'biotrack_campbell_56_v1',
+            osn: 'biotrack_osn_syllabus_v2',
+            logs: 'biotrack_study_logs_v2',
+            theme: 'biotrack_theme_v2'
+        };
+
+        // 8 Unit & 56 Bab Resmi Campbell Biology
+        const DEFAULT_CAMPBELL = [
+            {
+                id: 'u1', name: 'Unit 1: The Chemistry of Life', range: 'Ch. 1–5', icon: 'flask-conical',
+                badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300', bar: 'from-emerald-500 to-teal-500',
+                chapters: [
+                    { num: 1, title: 'Evolution, the Themes of Biology, and Scientific Inquiry (Evolusi & Metode Ilmiah)' },
+                    { num: 2, title: 'The Chemical Context of Life (Konteks Kimiawi Kehidupan)' },
+                    { num: 3, title: 'Water and Life (Air dan Kehidupan)' },
+                    { num: 4, title: 'Carbon and the Molecular Diversity of Life (Karbon & Keragaman Molekul)' },
+                    { num: 5, title: 'The Structure and Function of Large Biological Molecules (Makromolekul Biologis)' }
+                ]
+            },
+            {
+                id: 'u2', name: 'Unit 2: The Cell', range: 'Ch. 6–12', icon: 'microscope',
+                badge: 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300', bar: 'from-teal-500 to-cyan-500',
+                chapters: [
+                    { num: 6, title: 'A Tour of the Cell (Struktur & Organel Sel)' },
+                    { num: 7, title: 'Membrane Structure and Function (Struktur & Fungsi Membran)' },
+                    { num: 8, title: 'An Introduction to Metabolism (Pengantar Metabolisme & Enzim)' },
+                    { num: 9, title: 'Cellular Respiration and Fermentation (Respirasi Seluler & Fermentasi)' },
+                    { num: 10, title: 'Photosynthesis (Fotosintesis)' },
+                    { num: 11, title: 'Cell Communication (Komunikasi & Pensinyalan Sel)' },
+                    { num: 12, title: 'The Cell Cycle (Siklus Sel & Mitosis)' }
+                ]
+            },
+            {
+                id: 'u3', name: 'Unit 3: Genetics', range: 'Ch. 13–21', icon: 'dna',
+                badge: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300', bar: 'from-cyan-500 to-sky-500',
+                chapters: [
+                    { num: 13, title: 'Meiosis and Sexual Life Cycles (Meiosis & Siklus Hidup Seksual)' },
+                    { num: 14, title: 'Mendel and the Gene Idea (Hukum Mendel & Konsep Gen)' },
+                    { num: 15, title: 'The Chromosomal Basis of Inheritance (Dasar Kromosom Pewarisan)' },
+                    { num: 16, title: 'The Molecular Basis of Inheritance (Dasar Molekuler Pewarisan / Replikasi DNA)' },
+                    { num: 17, title: 'Gene Expression: From Gene to Protein (Ekspresi Gen: Transkripsi & Translasi)' },
+                    { num: 18, title: 'Regulation of Gene Expression (Regulasi Ekspresi Gen)' },
+                    { num: 19, title: 'Viruses (Virus)' },
+                    { num: 20, title: 'DNA Tools and Biotechnology (Teknologi DNA & Bioteknologi)' },
+                    { num: 21, title: 'Genomes and Their Evolution (Genom & Evolusinya)' }
+                ]
+            },
+            {
+                id: 'u4', name: 'Unit 4: Mechanisms of Evolution', range: 'Ch. 22–26', icon: 'git-merge',
+                badge: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300', bar: 'from-sky-500 to-indigo-500',
+                chapters: [
+                    { num: 22, title: 'Descent with Modification: A Darwinian View of Life (Teori Evolusi Darwin)' },
+                    { num: 23, title: 'The Evolution of Populations (Evolusi Populasi & Hardy-Weinberg)' },
+                    { num: 24, title: 'The Origin of Species (Asal-Usul Spesies / Spesiasi)' },
+                    { num: 25, title: 'The History of Life on Earth (Sejarah Kehidupan di Bumi)' },
+                    { num: 26, title: 'Phylogeny and the Tree of Life (Filogeni & Pohon Kehidupan)' }
+                ]
+            },
+            {
+                id: 'u5', name: 'Unit 5: Evolutionary History of Biological Diversity', range: 'Ch. 27–34', icon: 'git-branch',
+                badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300', bar: 'from-indigo-500 to-violet-500',
+                chapters: [
+                    { num: 27, title: 'Bacteria and Archaea (Bakteri & Arkea)' },
+                    { num: 28, title: 'Protists (Protista)' },
+                    { num: 29, title: 'Plant Diversity I: How Plants Colonized Land (Keragaman Tumbuhan I)' },
+                    { num: 30, title: 'Plant Diversity II: The Evolution of Seed Plants (Keragaman Tumbuhan II)' },
+                    { num: 31, title: 'Fungi (Jamur / Fungi)' },
+                    { num: 32, title: 'An Overview of Animal Diversity (Pengantar Keragaman Hewan)' },
+                    { num: 33, title: 'An Introduction to Invertebrates (Invertebrata)' },
+                    { num: 34, title: 'The Origin and Evolution of Vertebrates (Vertebrata)' }
+                ]
+            },
+            {
+                id: 'u6', name: 'Unit 6: Plant Form and Function', range: 'Ch. 35–39', icon: 'sprout',
+                badge: 'bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-300', bar: 'from-green-500 to-emerald-500',
+                chapters: [
+                    { num: 35, title: 'Vascular Plant Structure, Growth, and Development (Struktur & Pertumbuhan Tumbuhan)' },
+                    { num: 36, title: 'Resource Acquisition and Transport in Vascular Plants (Transpor Air & Nutrisi)' },
+                    { num: 37, title: 'Soil and Plant Nutrition (Tanah & Nutrisi Tumbuhan)' },
+                    { num: 38, title: 'Angiosperm Reproduction and Biotechnology (Reproduksi Angiospermae)' },
+                    { num: 39, title: 'Plant Responses to Internal and External Signals (Hormon & Respons Tumbuhan)' }
+                ]
+            },
+            {
+                id: 'u7', name: 'Unit 7: Animal Form and Function', range: 'Ch. 40–51', icon: 'heart-pulse',
+                badge: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300', bar: 'from-rose-500 to-pink-500',
+                chapters: [
+                    { num: 40, title: 'Basic Principles of Animal Form and Function (Prinsip Dasar & Homeostasis)' },
+                    { num: 41, title: 'Animal Nutrition (Nutrisi & Pencernaan Hewan)' },
+                    { num: 42, title: 'Circulation and Gas Exchange (Sirkulasi & Pertukaran Gas)' },
+                    { num: 43, title: 'The Immune System (Sistem Imun)' },
+                    { num: 44, title: 'Osmoregulation and Excretion (Osmoregulasi & Ekskresi)' },
+                    { num: 45, title: 'Hormones and the Endocrine System (Hormon & Sistem Endokrin)' },
+                    { num: 46, title: 'Animal Reproduction (Reproduksi Hewan)' },
+                    { num: 47, title: 'Animal Development (Perkembangan Embrio Hewan)' },
+                    { num: 48, title: 'Neurons, Synapses, and Signaling (Neuron, Sinapsis & Pensinyalan)' },
+                    { num: 49, title: 'Nervous Systems (Sistem Saraf)' },
+                    { num: 50, title: 'Sensory and Motor Mechanisms (Mekanisme Sensorik & Motorik)' },
+                    { num: 51, title: 'Animal Behavior (Perilaku Hewan / Etologi)' }
+                ]
+            },
+            {
+                id: 'u8', name: 'Unit 8: Ecology', range: 'Ch. 52–56', icon: 'trees',
+                badge: 'bg-lime-50 text-lime-700 dark:bg-lime-500/15 dark:text-lime-300', bar: 'from-lime-500 to-emerald-500',
+                chapters: [
+                    { num: 52, title: 'An Introduction to Ecology and the Biosphere (Pengantar Ekologi & Biosfer)' },
+                    { num: 53, title: 'Population Ecology (Ekologi Populasi)' },
+                    { num: 54, title: 'Community Ecology (Ekologi Komunitas)' },
+                    { num: 55, title: 'Ecosystems and Restoration Ecology (Ekosistem & Siklus Biogeokimia)' },
+                    { num: 56, title: 'Conservation Biology and Global Change (Biologi Konservasi)' }
+                ]
+            }
+        ].map(u => ({
+            ...u,
+            chapters: u.chapters.map(ch => ({
+                id: `ch${ch.num}`,
+                num: ch.num,
+                title: ch.title,
+                status: 'not_started', // 'not_started' | 'reading' | 'done'
+                read: false,
+                summarize: false,
+                practice: false,
+                note: '',
+                ref: ''
+            }))
+        }));
+
+        // 7 Cabang OSN / IBO
+        const DEFAULT_OSN = [
+            {
+                id: 'cell_mol', name: 'Biologi Sel & Molekuler', weight: 20, icon: 'microscope',
+                bar: 'from-emerald-500 to-teal-500', badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+                topics: [
+                    { id: 'cm1', title: 'Makromolekul (Karbohidrat, Lipid, Protein, Asam Nukleat)', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm2', title: 'Organel Sel Prokariotik & Eukariotik', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm3', title: 'Membran Plasma & Transpor Zat', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm4', title: 'Enzim, Metabolisme & Respirasi Seluler', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm5', title: 'Replikasi DNA, Transkripsi, Translasi & Regulasi Gen', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm6', title: 'Siklus Sel, Mitosis, Meiosis & Pensinyalan Sel', status: 'not_started', note: '', ref: '' },
+                    { id: 'cm7', title: 'Bioteknologi (PCR, Elektroforesis, Kloning, CRISPR)', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'animal_phys', name: 'Anatomi & Fisiologi Hewan', weight: 25, icon: 'heart-pulse',
+                bar: 'from-teal-500 to-cyan-500', badge: 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300',
+                topics: [
+                    { id: 'ap1', title: 'Jaringan Hewan & Homeostasis', status: 'not_started', note: '', ref: '' },
+                    { id: 'ap2', title: 'Sistem Pencernaan & Nutrisi', status: 'not_started', note: '', ref: '' },
+                    { id: 'ap3', title: 'Sistem Sirkulasi & Respirasi', status: 'not_started', note: '', ref: '' },
+                    { id: 'ap4', title: 'Sistem Ekskresi & Osmoregulasi', status: 'not_started', note: '', ref: '' },
+                    { id: 'ap5', title: 'Sistem Saraf, Potensial Aksi & Indera', status: 'not_started', note: '', ref: '' },
+                    { id: 'ap6', title: 'Sistem Endokrin, Imun & Reproduksi', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'plant_phys', name: 'Anatomi & Fisiologi Tumbuhan', weight: 15, icon: 'sprout',
+                bar: 'from-green-500 to-emerald-500', badge: 'bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-300',
+                topics: [
+                    { id: 'pp1', title: 'Jaringan & Anatomi Akar, Batang, Daun', status: 'not_started', note: '', ref: '' },
+                    { id: 'pp2', title: 'Fotosintesis (Terang, Calvin, C3, C4, CAM)', status: 'not_started', note: '', ref: '' },
+                    { id: 'pp3', title: 'Transpor Xilem & Translokasi Floem', status: 'not_started', note: '', ref: '' },
+                    { id: 'pp4', title: 'Hormon Tumbuhan & Fotoperiodisme', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'gen_evo', name: 'Genetika & Evolusi', weight: 20, icon: 'dna',
+                bar: 'from-cyan-500 to-sky-500', badge: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300',
+                topics: [
+                    { id: 'ge1', title: 'Hukum Mendel, Pautan & Pindah Silang', status: 'not_started', note: '', ref: '' },
+                    { id: 'ge2', title: 'Pewarisan Non-Mendel & Analisis Pedigree', status: 'not_started', note: '', ref: '' },
+                    { id: 'ge3', title: 'Genetika Populasi & Hardy-Weinberg', status: 'not_started', note: '', ref: '' },
+                    { id: 'ge4', title: 'Seleksi Alam, Genetic Drift & Spesiasi', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'ecology', name: 'Ekologi', weight: 10, icon: 'trees',
+                bar: 'from-lime-500 to-emerald-500', badge: 'bg-lime-50 text-lime-700 dark:bg-lime-500/15 dark:text-lime-300',
+                topics: [
+                    { id: 'ec1', title: 'Ekologi Populasi & Tabel Hidup', status: 'not_started', note: '', ref: '' },
+                    { id: 'ec2', title: 'Interaksi Spesies & Suksesi Komunitas', status: 'not_started', note: '', ref: '' },
+                    { id: 'ec3', title: 'Aliran Energi & Siklus Biogeokimia', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'ethology', name: 'Etologi', weight: 5, icon: 'eye',
+                bar: 'from-amber-500 to-orange-500', badge: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+                topics: [
+                    { id: 'et1', title: 'Perilaku Bawaan (Innate) vs Belajar', status: 'not_started', note: '', ref: '' },
+                    { id: 'et2', title: 'Perilaku Sosial, Altruisme & Foraging', status: 'not_started', note: '', ref: '' }
+                ]
+            },
+            {
+                id: 'biosys', name: 'Biosistematika', weight: 5, icon: 'git-branch',
+                bar: 'from-indigo-500 to-violet-500', badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+                topics: [
+                    { id: 'bs1', title: 'Klasifikasi & Kunci Determinasi', status: 'not_started', note: '', ref: '' },
+                    { id: 'bs2', title: 'Pohon Filogenetik & Kladistika', status: 'not_started', note: '', ref: '' }
+                ]
+            }
+        ];
+
+        const C_STATUS = {
+            not_started: { label: 'Belum Mulai', cls: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' },
+            reading: { label: 'Sedang Dibaca', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30' },
+            done: { label: 'Selesai', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' }
+        };
+
+        const O_STATUS = {
+            not_started: { label: 'Belum Mulai', cls: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' },
+            in_progress: { label: 'Sedang Dipelajari', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30' },
+            mastered: { label: 'Dikuasai', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' }
+        };
+
+        // App State
+        let campbell = [];
+        let osn = [];
+        let sessionLogs = [];
+        let currentTab = 'overview';
+        let campbellFilter = 'all';
+        let osnFilter = 'all';
+        let openUnits = new Set(['u1']);
+        let openBranches = new Set(['cell_mol']);
+
+        // Timer State
+        let timerMode = 'pomodoro';
+        let pomoPhase = 'focus';
+        let timerRunning = false;
+        let timerInterval = null;
+        let remainingSeconds = 25 * 60;
+        let elapsedSeconds = 0;
+
+        // Helpers
+        const generateId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+        }
+
+        // Theme
+        function initTheme() {
+            const saved = localStorage.getItem(STORAGE_KEYS.theme);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+            updateThemeIcon();
+        }
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem(STORAGE_KEYS.theme, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+                lucide.createIcons();
+            }
+        }
+
+        // Load & Save
+        function loadData() {
+            try {
+                const rc = localStorage.getItem(STORAGE_KEYS.campbell);
+                campbell = rc ? JSON.parse(rc) : JSON.parse(JSON.stringify(DEFAULT_CAMPBELL));
+                const ro = localStorage.getItem(STORAGE_KEYS.osn);
+                osn = ro ? JSON.parse(ro) : JSON.parse(JSON.stringify(DEFAULT_OSN));
+                const rl = localStorage.getItem(STORAGE_KEYS.logs);
+                sessionLogs = rl ? JSON.parse(rl) : [];
+            } catch (e) {
+                campbell = JSON.parse(JSON.stringify(DEFAULT_CAMPBELL));
+                osn = JSON.parse(JSON.stringify(DEFAULT_OSN));
+                sessionLogs = [];
+            }
+        }
+        const saveCampbell = () => localStorage.setItem(STORAGE_KEYS.campbell, JSON.stringify(campbell));
+        const saveOSN = () => localStorage.setItem(STORAGE_KEYS.osn, JSON.stringify(osn));
+        const saveLogs = () => localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(sessionLogs));
+
+        // Reset
+        function promptResetData() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+        function executeResetData() {
+            localStorage.removeItem(STORAGE_KEYS.campbell);
+            localStorage.removeItem(STORAGE_KEYS.osn);
+            localStorage.removeItem(STORAGE_KEYS.logs);
+            campbell = JSON.parse(JSON.stringify(DEFAULT_CAMPBELL));
+            osn = JSON.parse(JSON.stringify(DEFAULT_OSN));
+            sessionLogs = [];
+            openUnits = new Set(['u1']);
+            openBranches = new Set(['cell_mol']);
+            closeResetModal();
+            renderAll();
+            showToast('Semua data berhasil direset.');
+        }
+
+        // Navigation
+        function switchTab(tab) {
+            currentTab = tab;
+            ['overview', 'campbell', 'osn', 'timer'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('dark:bg-slate-900', active);
+                btn.classList.toggle('text-emerald-600', active);
+                btn.classList.toggle('dark:text-emerald-400', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('text-slate-600', !active);
+                btn.classList.toggle('dark:text-slate-400', !active);
+            });
+            lucide.createIcons();
+        }
+
+        function jumpToUnit(unitId) {
+            openUnits.add(unitId);
+            campbellFilter = 'all';
+            document.getElementById('campbell-search').value = '';
+            updateFilterButtons();
+            switchTab('campbell');
+            renderCampbell();
+            setTimeout(() => document.getElementById(`unit-card-${unitId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+
+        function jumpToBranch(branchId) {
+            openBranches.add(branchId);
+            osnFilter = 'all';
+            document.getElementById('osn-search').value = '';
+            updateFilterButtons();
+            switchTab('osn');
+            renderOSN();
+            setTimeout(() => document.getElementById(`branch-card-${branchId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+
+        // Calculations
+        function calcUnitPct(u) {
+            if (!u.chapters.length) return 0;
+            let pts = 0;
+            u.chapters.forEach(c => {
+                if (c.status === 'done') pts += 1;
+                else if (c.status === 'reading') pts += 0.4;
+                else {
+                    const mini = (c.read ? 1 : 0) + (c.summarize ? 1 : 0) + (c.practice ? 1 : 0);
+                    pts += mini * 0.2;
+                }
+            });
+            return Math.min(100, Math.round((pts / u.chapters.length) * 100));
+        }
+
+        function calcBranchPct(b) {
+            if (!b.topics.length) return 0;
+            let pts = 0;
+            b.topics.forEach(t => {
+                if (t.status === 'mastered') pts += 1;
+                else if (t.status === 'in_progress') pts += 0.4;
+            });
+            return Math.round((pts / b.topics.length) * 100);
+        }
+
+        // Render Overview
+        function renderOverview() {
+            document.getElementById('greeting-date').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            let cDone = 0, cReading = 0, cPctSum = 0;
+            campbell.forEach(u => {
+                cDone += u.chapters.filter(c => c.status === 'done').length;
+                cReading += u.chapters.filter(c => c.status === 'reading').length;
+                cPctSum += calcUnitPct(u) * u.chapters.length;
+            });
+            const campbellPct = Math.round(cPctSum / 56);
+
+            let oTotal = 0, oMastered = 0, oInProg = 0, oWeighted = 0, oWeightSum = 0;
+            osn.forEach(b => {
+                oTotal += b.topics.length;
+                oMastered += b.topics.filter(t => t.status === 'mastered').length;
+                oInProg += b.topics.filter(t => t.status === 'in_progress').length;
+                oWeighted += calcBranchPct(b) * b.weight;
+                oWeightSum += b.weight;
+            });
+            const osnPct = oWeightSum > 0 ? Math.round(oWeighted / oWeightSum) : 0;
+
+            const combinedPct = Math.round((campbellPct + osnPct) / 2);
+            const totalMin = sessionLogs.reduce((s, x) => s + (x.minutes || 0), 0);
+            const hoursText = totalMin >= 60 ? `${(totalMin / 60).toFixed(1).replace(/\.0$/, '')}j` : `${totalMin}m`;
+
+            document.getElementById('stat-overall-pct').textContent = `${combinedPct}%`;
+            document.getElementById('sub-campbell-pct').textContent = `${campbellPct}%`;
+            document.getElementById('sub-osn-pct').textContent = `${osnPct}%`;
+            document.getElementById('stat-campbell-done').textContent = cDone;
+            document.getElementById('stat-osn-mastered').textContent = oMastered;
+            document.getElementById('stat-osn-total').textContent = `/ ${oTotal}`;
+            document.getElementById('stat-inprogress-total').textContent = cReading + oInProg;
+            document.getElementById('stat-study-hours').textContent = hoursText;
+
+            const circ = 2 * Math.PI * 50;
+            document.getElementById('progress-ring-circle').style.strokeDashoffset = circ - (combinedPct / 100) * circ;
+
+            document.getElementById('overview-campbell-units').innerHTML = campbell.map(u => {
+                const pct = calcUnitPct(u);
+                const done = u.chapters.filter(c => c.status === 'done').length;
+                return `
+                <div onclick="jumpToUnit('${u.id}')" class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/70 hover:border-emerald-300 dark:hover:border-emerald-500/40 cursor-pointer transition-all">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(u.name)}</span>
+                        <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">${done}/${u.chapters.length} Bab</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full rounded-full bg-gradient-to-r ${u.bar}" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('overview-osn-branches').innerHTML = osn.map(b => {
+                const pct = calcBranchPct(b);
+                const done = b.topics.filter(t => t.status === 'mastered').length;
+                return `
+                <div onclick="jumpToBranch('${b.id}')" class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/70 hover:border-teal-300 dark:hover:border-teal-500/40 cursor-pointer transition-all">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(b.name)} <span class="text-slate-400 font-semibold">(${b.weight}%)</span></span>
+                        <span class="text-[11px] font-extrabold text-teal-600 dark:text-teal-400 shrink-0">${pct}% (${done}/${b.topics.length})</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full rounded-full bg-gradient-to-r ${b.bar}" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Filter Buttons
+        function setCampbellFilter(f) { campbellFilter = f; updateFilterButtons(); renderCampbell(); }
+        function setOSNFilter(f) { osnFilter = f; updateFilterButtons(); renderOSN(); }
+        function updateFilterButtons() {
+            document.querySelectorAll('.cfilter-btn').forEach(btn => {
+                const active = btn.dataset.cfilter === campbellFilter;
+                btn.className = active
+                    ? 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+                    : 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+            document.querySelectorAll('.ofilter-btn').forEach(btn => {
+                const active = btn.dataset.ofilter === osnFilter;
+                btn.className = active
+                    ? 'ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+                    : 'ofilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+        }
+
+        // Render Campbell Biology (56 Bab)
+        function toggleUnitAccordion(unitId) {
+            if (openUnits.has(unitId)) openUnits.delete(unitId);
+            else openUnits.add(unitId);
+            renderCampbell();
+        }
+
+        function renderCampbell() {
+            const q = (document.getElementById('campbell-search').value || '').trim().toLowerCase();
+            const container = document.getElementById('campbell-accordion');
+
+            container.innerHTML = campbell.map(unit => {
+                const filtered = unit.chapters.filter(ch => {
+                    const mStatus = campbellFilter === 'all' || ch.status === campbellFilter;
+                    const mQuery = !q || (`ch. ${ch.num} ${ch.title} ${ch.note || ''}`).toLowerCase().includes(q);
+                    return mStatus && mQuery;
+                });
+
+                const isOpen = openUnits.has(unit.id) || Boolean(q);
+                const pct = calcUnitPct(unit);
+                const doneCount = unit.chapters.filter(c => c.status === 'done').length;
+
+                return `
+                <article id="unit-card-${unit.id}" class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-bento overflow-hidden">
+                    <div onclick="toggleUnitAccordion('${unit.id}')" class="p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-2xl ${unit.badge} flex items-center justify-center shrink-0">
+                                <i data-lucide="${unit.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(unit.name)}</h3>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${unit.range}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${doneCount}/${unit.chapters.length} Bab selesai • ${pct}%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="hidden sm:block w-24 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="progress-bar-fill h-full rounded-full bg-gradient-to-r ${unit.bar}" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="${isOpen ? 'block' : 'hidden'} border-t border-slate-100 dark:border-slate-800/80 divide-y divide-slate-100 dark:divide-slate-800/70">
+                        ${filtered.length > 0 ? filtered.map(ch => {
+                            const st = C_STATUS[ch.status] || C_STATUS.not_started;
+                            const hasNote = Boolean((ch.note && ch.note.trim()) || (ch.ref && ch.ref.trim()));
+                            return `
+                            <div class="p-4 sm:px-6 flex flex-col gap-2.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div class="flex items-start gap-2.5 min-w-0">
+                                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-extrabold shrink-0 mt-0.5">Ch. ${ch.num}</span>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-bold leading-snug ${ch.status === 'done' ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(ch.title)}</p>
+                                            ${hasNote ? `<p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 flex items-center gap-1"><i data-lucide="file-text" class="w-3 h-3"></i> Ada catatan tersimpan</p>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0 pl-11 sm:pl-0">
+                                        <select onchange="updateCampbellStatus('${unit.id}', '${ch.id}', this.value)" class="rounded-xl border px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer ${st.cls}">
+                                            <option value="not_started" ${ch.status === 'not_started' ? 'selected' : ''}>Belum Mulai</option>
+                                            <option value="reading" ${ch.status === 'reading' ? 'selected' : ''}>Sedang Dibaca</option>
+                                            <option value="done" ${ch.status === 'done' ? 'selected' : ''}>Selesai</option>
+                                        </select>
+                                        <button onclick="openNoteModal('campbell', '${unit.id}', '${ch.id}')" title="Catatan Bab" class="w-8 h-8 rounded-xl border ${hasNote ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-emerald-600'} flex items-center justify-center transition-colors">
+                                            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- 3 Mini Checkboxes -->
+                                <div class="flex flex-wrap items-center gap-4 pl-11 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400">
+                                        <input type="checkbox" ${ch.read ? 'checked' : ''} onchange="toggleCampbellMini('${unit.id}', '${ch.id}', 'read')" class="mini-check">
+                                        <span>Baca</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400">
+                                        <input type="checkbox" ${ch.summarize ? 'checked' : ''} onchange="toggleCampbellMini('${unit.id}', '${ch.id}', 'summarize')" class="mini-check">
+                                        <span>Catat / Ringkas</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400">
+                                        <input type="checkbox" ${ch.practice ? 'checked' : ''} onchange="toggleCampbellMini('${unit.id}', '${ch.id}', 'practice')" class="mini-check">
+                                        <span>Latihan Soal</span>
+                                    </label>
+                                </div>
+                            </div>`;
+                        }).join('') : `<p class="px-6 py-4 text-xs text-slate-400 italic">Tidak ada bab yang cocok dengan filter saat ini.</p>`}
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function updateCampbellStatus(unitId, chId, status) {
+            const unit = campbell.find(u => u.id === unitId);
+            const ch = unit?.chapters.find(c => c.id === chId);
+            if (!ch) return;
+            ch.status = status;
+            if (status === 'done') { ch.read = true; ch.summarize = true; ch.practice = true; showToast(`Ch. ${ch.num} ditandai Selesai!`); }
+            saveCampbell();
+            renderOverview();
+            renderCampbell();
+        }
+
+        function toggleCampbellMini(unitId, chId, field) {
+            const unit = campbell.find(u => u.id === unitId);
+            const ch = unit?.chapters.find(c => c.id === chId);
+            if (!ch) return;
+            ch[field] = !ch[field];
+            if (ch.read && ch.summarize && ch.practice) {
+                ch.status = 'done';
+                showToast(`Ch. ${ch.num} selesai semua tahap!`);
+            } else if ((ch.read || ch.summarize || ch.practice) && ch.status === 'not_started') {
+                ch.status = 'reading';
+            }
+            saveCampbell();
+            renderOverview();
+            renderCampbell();
+        }
+
+        // Render Silabus OSN / IBO
+        function toggleBranchAccordion(branchId) {
+            if (openBranches.has(branchId)) openBranches.delete(branchId);
+            else openBranches.add(branchId);
+            renderOSN();
+        }
+
+        function renderOSN() {
+            const q = (document.getElementById('osn-search').value || '').trim().toLowerCase();
+            const container = document.getElementById('osn-accordion');
+
+            container.innerHTML = osn.map(branch => {
+                const filtered = branch.topics.filter(t => {
+                    const mStatus = osnFilter === 'all' || t.status === osnFilter;
+                    const mQuery = !q || t.title.toLowerCase().includes(q) || (t.note && t.note.toLowerCase().includes(q));
+                    return mStatus && mQuery;
+                });
+
+                const isOpen = openBranches.has(branch.id) || Boolean(q);
+                const pct = calcBranchPct(branch);
+                const done = branch.topics.filter(t => t.status === 'mastered').length;
+
+                return `
+                <article id="branch-card-${branch.id}" class="bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-bento overflow-hidden">
+                    <div onclick="toggleBranchAccordion('${branch.id}')" class="p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-2xl ${branch.badge} flex items-center justify-center shrink-0">
+                                <i data-lucide="${branch.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(branch.name)}</h3>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Bobot ${branch.weight}%</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${done}/${branch.topics.length} dikuasai • ${pct}%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="hidden sm:block w-24 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="progress-bar-fill h-full rounded-full bg-gradient-to-r ${branch.bar}" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="${isOpen ? 'block' : 'hidden'} border-t border-slate-100 dark:border-slate-800/80">
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                            ${filtered.length > 0 ? filtered.map(t => {
+                                const st = O_STATUS[t.status] || O_STATUS.not_started;
+                                const hasNote = Boolean((t.note && t.note.trim()) || (t.ref && t.ref.trim()));
+                                return `
+                                <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                    <div class="flex items-start gap-3 min-w-0 flex-grow">
+                                        <button onclick="cycleOSNStatus('${branch.id}', '${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all ${t.status === 'mastered' ? 'bg-emerald-500 border-emerald-500 text-white' : t.status === 'in_progress' ? 'bg-amber-100 dark:bg-amber-500/20 border-amber-400 text-amber-600' : 'border-slate-300 dark:border-slate-600 hover:border-emerald-400'}">
+                                            ${t.status === 'mastered' ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : t.status === 'in_progress' ? '<i data-lucide="minus" class="w-3.5 h-3.5"></i>' : ''}
+                                        </button>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold leading-snug ${t.status === 'mastered' ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(t.title)}</p>
+                                            ${hasNote ? `<p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 flex items-center gap-1"><i data-lucide="file-text" class="w-3 h-3"></i> Ada catatan tersimpan</p>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0 pl-9 sm:pl-0">
+                                        <select onchange="updateOSNStatus('${branch.id}', '${t.id}', this.value)" class="rounded-xl border px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer ${st.cls}">
+                                            <option value="not_started" ${t.status === 'not_started' ? 'selected' : ''}>Belum Mulai</option>
+                                            <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>Sedang Dipelajari</option>
+                                            <option value="mastered" ${t.status === 'mastered' ? 'selected' : ''}>Dikuasai</option>
+                                        </select>
+                                        <button onclick="openNoteModal('osn', '${branch.id}', '${t.id}')" title="Catatan Topik" class="w-8 h-8 rounded-xl border ${hasNote ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-emerald-600'} flex items-center justify-center transition-colors">
+                                            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+                                        </button>
+                                        ${t.custom ? `<button onclick="deleteCustomOSN('${branch.id}', '${t.id}')" title="Hapus" class="w-8 h-8 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-500/15 text-slate-400 hover:text-rose-500 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                    </div>
+                                </div>`;
+                            }).join('') : `<p class="px-6 py-4 text-xs text-slate-400 italic">Tidak ada subtopik yang cocok.</p>`}
+                        </div>
+                        <form onsubmit="addCustomOSN(event, '${branch.id}')" class="p-4 sm:px-6 bg-slate-50/70 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
+                            <input type="text" id="add-osn-${branch.id}" placeholder="+ Tambah subtopik kustom ke ${escapeHtml(branch.name)}..." class="flex-grow rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-emerald-600 text-xs font-bold shrink-0">Tambah</button>
+                        </form>
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function updateOSNStatus(branchId, topicId, status) {
+            const b = osn.find(x => x.id === branchId);
+            const t = b?.topics.find(x => x.id === topicId);
+            if (!t) return;
+            t.status = status;
+            saveOSN();
+            renderOverview();
+            renderOSN();
+            if (status === 'mastered') showToast('Subtopik ditandai Dikuasai!');
+        }
+        function cycleOSNStatus(branchId, topicId) {
+            const b = osn.find(x => x.id === branchId);
+            const t = b?.topics.find(x => x.id === topicId);
+            if (!t) return;
+            const order = ['not_started', 'in_progress', 'mastered'];
+            updateOSNStatus(branchId, topicId, order[(order.indexOf(t.status) + 1) % 3]);
+        }
+        function addCustomOSN(e, branchId) {
+            e.preventDefault();
+            const inp = document.getElementById(`add-osn-${branchId}`);
+            const title = (inp.value || '').trim();
+            if (!title) return;
+            const b = osn.find(x => x.id === branchId);
+            if (!b) return;
+            b.topics.push({ id: 'c-' + generateId(), title, status: 'not_started', note: '', ref: '', custom: true });
+            inp.value = '';
+            openBranches.add(branchId);
+            saveOSN();
+            renderAll();
+            showToast('Subtopik kustom ditambahkan!');
+        }
+        function deleteCustomOSN(branchId, topicId) {
+            const b = osn.find(x => x.id === branchId);
+            if (!b) return;
+            b.topics = b.topics.filter(t => t.id !== topicId);
+            saveOSN();
+            renderAll();
+            showToast('Subtopik dihapus.');
+        }
+
+        // Note Modal
+        function openNoteModal(type, parentId, itemId) {
+            let item, label;
+            if (type === 'campbell') {
+                const u = campbell.find(x => x.id === parentId);
+                item = u?.chapters.find(x => x.id === itemId);
+                label = item ? `Campbell Ch. ${item.num}` : 'Catatan Bab';
+            } else {
+                const b = osn.find(x => x.id === parentId);
+                item = b?.topics.find(x => x.id === itemId);
+                label = b ? `OSN • ${b.name}` : 'Catatan Topik';
+            }
+            if (!item) return;
+
+            document.getElementById('note-type').value = type;
+            document.getElementById('note-parent-id').value = parentId;
+            document.getElementById('note-item-id').value = itemId;
+            document.getElementById('note-modal-badge').textContent = label;
+            document.getElementById('note-modal-title').textContent = item.title;
+            document.getElementById('note-textarea').value = item.note || '';
+            document.getElementById('note-ref-input').value = item.ref || '';
+            document.getElementById('note-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('note-textarea').focus(), 60);
+        }
+        function closeNoteModal() { document.getElementById('note-modal').classList.add('hidden'); }
+        function handleSaveNote(e) {
+            e.preventDefault();
+            const type = document.getElementById('note-type').value;
+            const parentId = document.getElementById('note-parent-id').value;
+            const itemId = document.getElementById('note-item-id').value;
+            const note = document.getElementById('note-textarea').value.trim();
+            const ref = document.getElementById('note-ref-input').value.trim();
+
+            if (type === 'campbell') {
+                const ch = campbell.find(x => x.id === parentId)?.chapters.find(x => x.id === itemId);
+                if (ch) { ch.note = note; ch.ref = ref; saveCampbell(); renderCampbell(); }
+            } else {
+                const t = osn.find(x => x.id === parentId)?.topics.find(x => x.id === itemId);
+                if (t) { t.note = note; t.ref = ref; saveOSN(); renderOSN(); }
+            }
+            closeNoteModal();
+            showToast('Catatan tersimpan!');
+        }
+
+        // Timer
+        function populateTimerTags() {
+            const sel = document.getElementById('timer-tag-select');
+            const cOpts = campbell.map(u => `<option value="Campbell • ${escapeHtml(u.name)}">${escapeHtml(u.name)} (${u.range})</option>`).join('');
+            const oOpts = osn.map(b => `<option value="OSN • ${escapeHtml(b.name)}">${escapeHtml(b.name)} (${b.weight}%)</option>`).join('');
+            sel.innerHTML = `<option value="Sesi Belajar Umum">— Tanpa Tag Spesifik —</option>` +
+                `<optgroup label="Campbell Biology">${cOpts}</optgroup>` +
+                `<optgroup label="Silabus OSN / IBO">${oOpts}</optgroup>`;
+        }
+        const fmtTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        function updateTimerDisplay() {
+            document.getElementById('timer-display').textContent = fmtTime(timerMode === 'pomodoro' ? remainingSeconds : elapsedSeconds);
+        }
+        function setTimerMode(mode) {
+            pauseTimer();
+            timerMode = mode;
+            const pBtn = document.getElementById('mode-btn-pomodoro');
+            const sBtn = document.getElementById('mode-btn-stopwatch');
+            const sub = document.getElementById('pomodoro-submodes');
+            if (mode === 'pomodoro') {
+                pBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm';
+                sBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400';
+                sub.classList.remove('hidden');
+                remainingSeconds = pomoPhase === 'focus' ? 25 * 60 : 5 * 60;
+                document.getElementById('timer-status-text').textContent = pomoPhase === 'focus' ? 'Siap untuk sesi fokus (25m)' : 'Waktunya istirahat (5m)';
+            } else {
+                sBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm';
+                pBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400';
+                sub.classList.add('hidden');
+                elapsedSeconds = 0;
+                document.getElementById('timer-status-text').textContent = 'Mode stopwatch siap dimulai';
+            }
+            updateTimerDisplay();
+        }
+        function setPomodoroPhase(phase) {
+            pauseTimer();
+            pomoPhase = phase;
+            const fBtn = document.getElementById('pomo-focus-btn');
+            const bBtn = document.getElementById('pomo-break-btn');
+            if (phase === 'focus') {
+                fBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-all';
+                bBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 transition-all';
+                remainingSeconds = 25 * 60;
+            } else {
+                bBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 transition-all';
+                fBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 transition-all';
+                remainingSeconds = 5 * 60;
+            }
+            updateTimerDisplay();
+        }
+        function toggleTimer() {
+            if (timerRunning) { pauseTimer(); return; }
+            timerRunning = true;
+            document.getElementById('timer-start-label').textContent = 'Jeda';
+            document.getElementById('timer-start-icon').setAttribute('data-lucide', 'pause');
+            document.getElementById('timer-status-text').textContent = timerMode === 'pomodoro' ? (pomoPhase === 'focus' ? 'Sedang fokus...' : 'Sedang istirahat...') : 'Stopwatch berjalan...';
+            lucide.createIcons();
+            timerInterval = setInterval(() => {
+                if (timerMode === 'pomodoro') {
+                    if (remainingSeconds > 0) { remainingSeconds--; updateTimerDisplay(); }
+                    else { pauseTimer(); showToast('Waktu Pomodoro selesai! Klik Simpan Sesi.'); }
+                } else {
+                    elapsedSeconds++; updateTimerDisplay();
+                }
+            }, 1000);
+        }
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('timer-start-label').textContent = 'Mulai';
+            const icon = document.getElementById('timer-start-icon');
+            if (icon) { icon.setAttribute('data-lucide', 'play'); lucide.createIcons(); }
+        }
+        function resetTimer() {
+            pauseTimer();
+            if (timerMode === 'pomodoro') remainingSeconds = pomoPhase === 'focus' ? 25 * 60 : 5 * 60;
+            else elapsedSeconds = 0;
+            updateTimerDisplay();
+        }
+        function saveCurrentSession() {
+            const studied = timerMode === 'pomodoro' ? ((pomoPhase === 'focus' ? 25 * 60 : 5 * 60) - remainingSeconds) : elapsedSeconds;
+            if (studied < 60) { showToast('Minimal belajar 1 menit untuk menyimpan sesi.'); return; }
+            const minutes = Math.round(studied / 60);
+            const tag = document.getElementById('timer-tag-select').value;
+            const now = new Date();
+            sessionLogs.unshift({
+                id: generateId(),
+                tag,
+                mode: timerMode === 'pomodoro' ? 'Pomodoro' : 'Stopwatch',
+                minutes,
+                timestamp: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+            });
+            saveLogs();
+            resetTimer();
+            renderOverview();
+            renderSessionLogs();
+            showToast(`Sesi ${minutes} menit tersimpan!`);
+        }
+        function renderSessionLogs() {
+            const list = document.getElementById('session-log-list');
+            document.getElementById('session-count-badge').textContent = `${sessionLogs.length} sesi`;
+            if (!sessionLogs.length) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">Belum ada riwayat sesi belajar.</p>`;
+                return;
+            }
+            list.innerHTML = sessionLogs.map(l => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(l.tag)}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(l.mode)} • ${escapeHtml(l.timestamp)}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold shrink-0">${l.minutes}m</span>
+                </div>`).join('');
+        }
+
+        function renderAll() {
+            renderOverview();
+            renderCampbell();
+            renderOSN();
+            renderSessionLogs();
+            populateTimerTags();
+            updateFilterButtons();
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadData();
+            switchTab('overview');
+            renderAll();
+        });
+    </script>
+</body>
+</html>
